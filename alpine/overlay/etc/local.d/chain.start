@@ -1,0 +1,27 @@
+#!/bin/sh
+
+echo "Greetings from the Chain Loader !!" > /dev/console
+
+### Revert back to basic
+
+cd /mnt
+mount cache/rocky000.sfs zero
+rsync -avX zero/* rocky/ --delete > /dev/console
+cp cache/runner rocky/opt
+chmod 750 rocky/opt/runner
+
+### Now try the chain-load
+
+UUID=$( blkid /dev/sda4 | tr -d '"' | awk '{print $3}' )
+cd /mnt/rocky/boot
+K=$( ls vmlinuz* )
+I=$( ls init*64.img )
+
+echo "Got a root of $UUID" > /dev/console
+echo "Got a kernel of $K" > /dev/console
+echo "Got a initrd of $I" > /dev/console
+
+kexec -l $K --initrd=$I --append="root=$UUID"
+
+echo 'Here we go ...' > /dev/console
+kexec -e

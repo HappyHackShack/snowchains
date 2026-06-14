@@ -1,0 +1,9 @@
+alpine-base
+linux-lts
+linux-firmware-i915
+intel-ucode
+openrc-init
+agetty
+gnupg
+rsync
+kexec-tools
