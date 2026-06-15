@@ -1,0 +1,42 @@
+name = "my-rock10"
+description = "My Rocky 10.2"
+version = "0.0.1"
+
+packages = [
+    { name = "podman" },
+    { name = "podman-docker" }
+]
+
+[customizations]
+partitioning_mode = "raw"
+hostname = "cavern"
+
+[[customizations.disk.partitions]]
+type = "plain"
+label = "efi"
+mountpoint = "/boot/efi"
+fs_type = "vfat"
+minsize = "500 MiB"
+
+[[customizations.disk.partitions]]
+type = "plain"
+label = "root"
+mountpoint = "/"
+fs_type = "xfs"
+minsize = "4 GiB"
+
+[[customizations.disk.partitions]]
+type = "plain"
+label = "cache"
+mountpoint = "/cache"
+fs_type = "xfs"
+minsize = "4 GiB"
+
+
+[customizations.services]
+disabled = ["kdump", "sshd", "cockpit.socket"]
+
+[[customizations.user]]
+name = "builder"
+groups = [ "wheel" ]
+password = "billybob"

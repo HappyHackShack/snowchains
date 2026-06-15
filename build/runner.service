@@ -1,0 +1,14 @@
+[Unit]
+Description=My Runner API Server
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=chcon -t bin_t /opt/runner ; /opt/runner
+
+# Automatically restart if the application crashes
+Restart=on-failure
+RestartSec=15s
+
+[Install]
+WantedBy=multi-user.target

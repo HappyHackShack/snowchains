@@ -1,1 +1,6 @@
-build
+build/*.efi
+build/*.img
+build/init*
+build/runner
+build/vml*
+rocky/*qcow2*
